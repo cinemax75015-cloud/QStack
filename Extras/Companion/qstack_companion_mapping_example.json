@@ -1,0 +1,394 @@
+{
+  "format": "qstack-companion-mapping-template",
+  "version": "1.2",
+  "companion_profile": "QStack_Companion_Profile.companionconfig",
+  "target": {
+    "companion_module": "generic-osc",
+    "default_ip_local": "127.0.0.1",
+    "default_ip_lan_example": "192.168.1.50",
+    "default_udp_port": 53000
+  },
+  "notes": [
+    "Importez directement 'QStack_Companion_Profile.companionconfig' dans Bitfocus Companion v3+ (Import / Export -> Import).",
+    "Port UDP actif par defaut dans QStack : 53000.",
+    "Les commandes de transport, navigation, Cartouchier et Macros restent 100 % actives sous Show Lock (Ctrl+L) ; les commandes d'edition /qstack/cmd (fade, time, delay, copy, move, label, delete) sont bloquees sous Show Lock."
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "name": "QStack Transport",
+      "buttons": [
+        {
+          "row": 0,
+          "col": 0,
+          "label": "GO",
+          "bgcolor": "#22543D",
+          "color": "#FFFFFF",
+          "osc_path": "/go"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "label": "PAUSE",
+          "bgcolor": "#92400E",
+          "color": "#FFFFFF",
+          "osc_path": "/pause"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "label": "STOP",
+          "bgcolor": "#334155",
+          "color": "#F1F5F9",
+          "osc_path": "/stop"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "label": "NOIR VIDEO",
+          "bgcolor": "#1F2937",
+          "color": "#FEB2B2",
+          "osc_path": "/blackout"
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "label": "PANIC",
+          "bgcolor": "#991B1B",
+          "color": "#FFFFFF",
+          "osc_path": "/panic"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "label": "CUE PREC.",
+          "bgcolor": "#2B3A4E",
+          "color": "#E2E8F0",
+          "osc_path": "/previous"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "label": "CUE SUIV.",
+          "bgcolor": "#2B3A4E",
+          "color": "#E2E8F0",
+          "osc_path": "/next"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "label": "GO BACK",
+          "bgcolor": "#2A4365",
+          "color": "#EBF8FF",
+          "osc_path": "/goback"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "label": "STOP CART",
+          "bgcolor": "#7C2D12",
+          "color": "#FED7AA",
+          "osc_path": "/cart/stop"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "label": "PAGE CART ->",
+          "bgcolor": "#1E3A8A",
+          "color": "#DBEAFE",
+          "companion_internal": "set_page:2"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "label": "CART #1",
+          "bgcolor": "#1F3A33",
+          "color": "#A7F3D0",
+          "osc_path": "/cart/1/trig"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "label": "CART #2",
+          "bgcolor": "#1F3A33",
+          "color": "#A7F3D0",
+          "osc_path": "/cart/2/trig"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "label": "CART #3",
+          "bgcolor": "#1E3A5F",
+          "color": "#BAE6FD",
+          "osc_path": "/cart/3/trig"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "label": "CART #4",
+          "bgcolor": "#5F4322",
+          "color": "#FDE68A",
+          "osc_path": "/cart/4/trig"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "label": "CMD / MACROS ->",
+          "bgcolor": "#3B2D5C",
+          "color": "#DDD6FE",
+          "companion_internal": "set_page:3"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "name": "QStack Cart",
+      "buttons": [
+        {
+          "row": 0,
+          "col": 0,
+          "label": "PAD 1",
+          "bgcolor": "#1F3A33",
+          "color": "#A7F3D0",
+          "osc_path": "/cart/1/trig"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "label": "PAD 2",
+          "bgcolor": "#1F3A33",
+          "color": "#A7F3D0",
+          "osc_path": "/cart/2/trig"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "label": "PAD 3",
+          "bgcolor": "#1F3A33",
+          "color": "#A7F3D0",
+          "osc_path": "/cart/3/trig"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "label": "PAD 4",
+          "bgcolor": "#1E3A5F",
+          "color": "#BAE6FD",
+          "osc_path": "/cart/4/trig"
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "label": "<- TRANSP.",
+          "bgcolor": "#1E3A8A",
+          "color": "#DBEAFE",
+          "companion_internal": "set_page:1"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "label": "PAD 5",
+          "bgcolor": "#1E3A5F",
+          "color": "#BAE6FD",
+          "osc_path": "/cart/5/trig"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "label": "PAD 6",
+          "bgcolor": "#1E3A5F",
+          "color": "#BAE6FD",
+          "osc_path": "/cart/6/trig"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "label": "PAD 7",
+          "bgcolor": "#5F4322",
+          "color": "#FDE68A",
+          "osc_path": "/cart/7/trig"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "label": "PAD 8",
+          "bgcolor": "#5F4322",
+          "color": "#FDE68A",
+          "osc_path": "/cart/8/trig"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "label": "STOP CART",
+          "bgcolor": "#7C2D12",
+          "color": "#FED7AA",
+          "osc_path": "/cart/stop"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "label": "PAD 9",
+          "bgcolor": "#5F4322",
+          "color": "#FDE68A",
+          "osc_path": "/cart/9/trig"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "label": "PAD 10",
+          "bgcolor": "#3B2D5C",
+          "color": "#DDD6FE",
+          "osc_path": "/cart/10/trig"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "label": "PAD 11",
+          "bgcolor": "#3B2D5C",
+          "color": "#DDD6FE",
+          "osc_path": "/cart/11/trig"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "label": "PAD 12",
+          "bgcolor": "#3B2D5C",
+          "color": "#DDD6FE",
+          "osc_path": "/cart/12/trig"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "label": "PANIC",
+          "bgcolor": "#991B1B",
+          "color": "#FFFFFF",
+          "osc_path": "/panic"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "name": "QStack Commandes & Macros",
+      "buttons": [
+        {
+          "row": 0,
+          "col": 0,
+          "label": "GOTO CUE 1",
+          "bgcolor": "#1E3A5F",
+          "color": "#E0F2FE",
+          "osc_path": "/qstack/cmd",
+          "osc_string": "goto cue 1"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "label": "CUE 1 GO",
+          "bgcolor": "#22543D",
+          "color": "#F0FFF4",
+          "osc_path": "/qstack/cmd",
+          "osc_string": "goto cue 1 go"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "label": "GOTO CUE 5",
+          "bgcolor": "#1E3A5F",
+          "color": "#E0F2FE",
+          "osc_path": "/qstack/cmd",
+          "osc_string": "goto cue 5"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "label": "GOTO CUE 10",
+          "bgcolor": "#1E3A5F",
+          "color": "#E0F2FE",
+          "osc_path": "/qstack/cmd",
+          "osc_string": "goto cue 10"
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "label": "<- TRANSP.",
+          "bgcolor": "#1E3A8A",
+          "color": "#DBEAFE",
+          "companion_internal": "set_page:1"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "label": "CUE 10 GO",
+          "bgcolor": "#22543D",
+          "color": "#F0FFF4",
+          "osc_path": "/qstack/cmd",
+          "osc_string": "goto cue 10 go"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "label": "CUES 1-5 FADE 2s",
+          "bgcolor": "#5F4322",
+          "color": "#FEF3C7",
+          "osc_path": "/qstack/cmd",
+          "osc_string": "cue 1 thru 5 fade 2"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "label": "<- CART",
+          "bgcolor": "#1E3A8A",
+          "color": "#DBEAFE",
+          "companion_internal": "set_page:2"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "label": "GO",
+          "bgcolor": "#22543D",
+          "color": "#FFFFFF",
+          "osc_path": "/go"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "label": "MACRO #1",
+          "bgcolor": "#3B2D5C",
+          "color": "#DDD6FE",
+          "osc_path": "/qstack/macro/1"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "label": "MACRO #2",
+          "bgcolor": "#3B2D5C",
+          "color": "#DDD6FE",
+          "osc_path": "/qstack/macro/2"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "label": "MACRO #3",
+          "bgcolor": "#3B2D5C",
+          "color": "#DDD6FE",
+          "osc_path": "/qstack/macro/3"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "label": "MACRO #4",
+          "bgcolor": "#3B2D5C",
+          "color": "#DDD6FE",
+          "osc_path": "/qstack/macro/4"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "label": "PANIC",
+          "bgcolor": "#991B1B",
+          "color": "#FFFFFF",
+          "osc_path": "/panic"
+        }
+      ]
+    }
+  ]
+}

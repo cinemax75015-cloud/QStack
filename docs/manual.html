@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manuel Utilisateur — QStack v1.2</title>
+  <meta name="description" content="Manuel complet d'utilisation de QStack : démarrage mono/multi-écrans, Cue List, Dashboard, Inspecteur, Cartouchier, Live Layers, Mapping, Soft-Edge, Masques hors surface, Show Lock, OSC/MIDI et raccourcis." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <polygon points="32,42 58,30 32,18 6,30" fill="#6d7278" />
+          <polygon points="32,36 58,24 32,12 6,24" fill="#9ea3a9" />
+          <polygon points="32,29 58,17 32,5 6,17" fill="#dce0e4" />
+          <ellipse cx="32" cy="17" rx="12" ry="7.5" fill="#ffffff" />
+          <polygon points="26,14 38,14 32,22" fill="#00b377" />
+          <line x1="42" y1="45" x2="54" y2="54" stroke="#73787e" stroke-width="6" stroke-linecap="round" />
+        </svg>
+        <span>QStack</span>
+        <span class="brand-badge" data-release-tag>v1.2</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#download">Téléchargements</a>
+        <a href="manual.html" class="active">Manuel utilisateur</a>
+        <a data-gh-repo href="https://github.com/VOTRE_COMPTE/QStack" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="manual-layout">
+    <aside class="manual-sidebar" aria-label="Sommaire du manuel">
+      <input id="manual-search" class="manual-search" type="search" placeholder="🔎 Filtrer le manuel..." aria-label="Filtrer les chapitres du manuel" />
+      <div class="toc-title">Chapitres</div>
+      <ul class="toc-list">
+        <li><a href="#demarrage">1. Démarrage &amp; Écrans</a></li>
+        <li><a href="#projets">2. Projets .qst &amp; Sécurité</a></li>
+        <li><a href="#cuelist">3. Cue List (Conduite)</a></li>
+        <li><a href="#dashboard">4. Dashboard Multi-Layers</a></li>
+        <li><a href="#inspecteur">5. Inspecteur &amp; Média Bin</a></li>
+        <li><a href="#cart-layers">6. Cartouchier &amp; Live Layers</a></li>
+        <li><a href="#mapping-masques">7. Mapping, Mires, Soft-Edge &amp; Masques</a></li>
+        <li><a href="#show-lock">8. Mode Show &amp; Show Lock</a></li>
+        <li><a href="#osc-midi">9. OSC, Art-Net, MIDI &amp; Retour d'état</a></li>
+        <li><a href="#raccourcis">10. Commandes, Macros &amp; Raccourcis</a></li>
+      </ul>
+    </aside>
+
+    <article class="manual-content">
+      <h1>Manuel Utilisateur QStack</h1>
+      <p class="lead">Guide de terrain complet pour la préparation, l'encodage et l'exploitation spectacle live (audio, vidéo OpenGL, mapping, lumière OSC/Art-Net et MIDI).</p>
+
+      <!-- 1. DÉMARRAGE & ÉCRANS -->
+      <section id="demarrage" class="manual-section">
+        <h2>1. Démarrage : Mono-écran, Multi-écrans &amp; Volets repliables</h2>
+        <p>QStack s'adapte aussi bien à la préparation sur un ordinateur portable seul qu'à une régie multi-écrans avec plusieurs vidéoprojecteurs.</p>
+
+        <h3>1.1 Configuration mono-écran (préparation / encodage)</h3>
+        <ul>
+          <li>Lorsqu'un seul écran est détecté (ou si l'écran cible de sortie est le même que celui de la fenêtre principale), QStack ouvre automatiquement la sortie vidéo en <strong>mode fenêtré redimensionnable</strong> afin de ne jamais bloquer l'accès au panneau de contrôle.</li>
+          <li>Si vous forcez manuellement le plein écran (par double-clic sur la fenêtre de sortie ou via le menu), appuyez à tout moment sur <kbd>Échap</kbd> pour <strong>quitter immédiatement le plein écran</strong> et revenir à l'interface de régie.</li>
+        </ul>
+
+        <h3>1.2 Configuration multi-écrans &amp; Multi-sorties</h3>
+        <ul>
+          <li>Sur un écran externe ou vidéoprojecteur dédié, la sortie vidéo s'affiche en plein écran sans bordure (DWM Windows 11 neutralisé pour éliminer toute bordure claire ou coin arrondi) et reste verrouillée sur <kbd>Échap</kbd> en spectacle pour éviter toute sortie accidentelle.</li>
+          <li>Configurez jusqu'à <strong>6 sorties vidéo indépendantes</strong> dans <strong>Sortie Vidéo → Nombre de sorties vidéo</strong> et routez chaque Surface vers la sortie de votre choix.</li>
+          <li>Utilisez l'<strong>Espace secondaire ancrable (Écran 2)</strong> pour déplacer librement l'Inspecteur, Live Layers, Sortie Vidéo / Cart, Média Bin, Console Log et les fenêtres Preview sur un second moniteur de régie.</li>
+        </ul>
+
+        <h3>1.3 Volets latéraux repliables en tiroir</h3>
+        <ul>
+          <li>Cliquez sur le chevron <kbd>◂</kbd> dans l'en-tête du <strong>Média Bin</strong> (à gauche) ou sur <kbd>▸</kbd> dans la barre de titre des panneaux de droite (<strong>Sortie Vidéo | En cours &amp; Cart</strong>, <strong>Inspecteur Contextuel</strong>, <strong>Live Layers</strong>) pour replier un volet en bandeau vertical cliquable.</li>
+          <li>Un simple clic sur le bandeau replié (ex. <code>▸ BIN</code>, <code>◂ Inspecteur</code>, <code>◂ Sortie Vidéo</code>) redéploie instantanément le panneau à sa largeur précédente.</li>
+          <li>L'état replié/déplié et les largeurs sont automatiquement mémorisés dans <code>settings.json</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. PROJETS .QST & SÉCURITÉ -->
+      <section id="projets" class="manual-section">
+        <h2>2. Projets <code>.qst</code>, Sauvegarde automatique &amp; Export autonome</h2>
+        <ul>
+          <li><strong>Format <code>.qst</code> :</strong> fichier JSON UTF-8 écrit de manière atomique contenant la Cue List (et sa configuration de colonnes), le Dashboard, le Cartouchier, le Média Bin, les Surfaces, Layers, Masques, Macros et le Planificateur horaire. Les anciens <code>.json</code> restent 100 % compatibles.</li>
+          <li><strong>Autosave :</strong> toutes les 5 minutes (configurable), QStack enregistre une copie horodatée dans <code>Autosaves/</code> avec rotation sur les 20 dernières copies. Récupération via <strong>Fichier → Restaurer une sauvegarde automatique...</strong>.</li>
+          <li><strong>Export autonome avec médias :</strong> avant un changement de machine ou une tournée, utilisez <strong>Fichier → Exporter le projet avec ses médias...</strong> pour copier tous les fichiers utilisés dans un sous-dossier <code>Medias/</code> relié par chemins relatifs portables.</li>
+          <li><strong>Historique complet :</strong> <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> annulent et rétablissent toute édition ; <kbd>Ctrl+H</kbd> ouvre la chronologie détaillée.</li>
+        </ul>
+      </section>
+
+      <!-- 3. CUE LIST -->
+      <section id="cuelist" class="manual-section">
+        <h2>3. Cue List (Conduite séquentielle — <kbd>Ctrl+1</kbd>)</h2>
+        <p>La Cue List organise votre spectacle étape par étape, avec numérotation automatique, chapitres colorés et suivi temps réel.</p>
+
+        <h3>3.1 Colonnes par défaut &amp; personnalisation par projet</h3>
+        <p>À la création d'un nouveau projet, QStack affiche les <strong>6 colonnes essentielles</strong> (+ la fine colonne verrouillée de repère couleur de chapitre tout à gauche) : <strong>Cue</strong>, <strong>Nom</strong>, <strong>Type</strong>, <strong>Durée (Passé | Restant)</strong>, <strong>Action</strong> et <strong>Statut</strong>. Cliquez sur le bouton <code>…</code> (en haut à droite du tableau) ou faites un clic droit sur l'en-tête pour afficher/masquer les colonnes optionnelles (Cible / Fichier, Pré-attente, Post-attente, Note de régie), réordonner ou redimensionner les colonnes : tout est sauvegardé directement dans le fichier <code>.qst</code>.</p>
+
+        <h3>3.2 Types de Cues &amp; enchaînements</h3>
+        <table>
+          <tr><th>Type</th><th>Usage principal</th></tr>
+          <tr><td><strong>Audio</strong></td><td>Lecture polyphonique (gain en dB, Trim individuel, forme d'onde, Crop In/Out, courbes S-Curve ou Linéaire).</td></tr>
+          <tr><td><strong>Vidéo / Image</strong></td><td>Rendu OpenGL GPU sur Layer/Surface, boucle, maintien dernière image (<em>Hold Last Frame</em>), transparence alpha PNG, fondus entrée/sortie.</td></tr>
+          <tr><td><strong>Fade</strong></td><td>Fondu progressif de volume audio (dB), d'opacité vidéo (0–100 %) et/ou de canal DMX Art-Net sur une Cue cible sans couper la lecture.</td></tr>
+          <tr><td><strong>Wait / Chapitre</strong></td><td>Temporisation régie (<em>Wait</em>) ou séparateur visuel d'acte coloré (<em>Chapitre</em>, ignoré au GO).</td></tr>
+          <tr><td><strong>OSC / Art-Net / MIDI</strong></td><td>Envoi simultané de commandes réseau multi-protocoles (OSC UDP, Art-Net DMX, MIDI Out).</td></tr>
+          <tr><td><strong>Macro</strong></td><td>Déclenche une séquence multi-étapes horodatée avec délais <code>Wait</code> non bloquants.</td></tr>
+        </table>
+      </section>
+
+      <!-- 4. DASHBOARD -->
+      <section id="dashboard" class="manual-section">
+        <h2>4. Dashboard Multi-Layers (Matrice — <kbd>Ctrl+2</kbd>)</h2>
+        <p>Le Dashboard présente vos Cues en colonnes et vos pistes en lignes (Layers vidéo de haut en bas = du premier plan au fond, puis Audio Master et OSC/Art-Net).</p>
+        <ul>
+          <li><strong>Sélection vs Déclenchement strict :</strong> un <strong>simple clic</strong> sur l'en-tête de colonne (rempli en jaune ambré) ou sur une cellule <strong>sélectionne et prépare</strong> la colonne dans l'Inspecteur sans lancer la lecture. Pour déclencher la lecture : <strong>double-clic</strong> sur l'en-tête/cellule, bouton <strong>GO</strong> ou <kbd>Espace</kbd>.</li>
+          <li><strong>Lecture continue (Continuité Millumin) :</strong> étirez la poignée droite ou gauche d'un bloc média sur plusieurs colonnes (ou cliquez sur le bouton Continuité) pour qu'un média continue sans coupure lors du passage aux colonnes suivantes.</li>
+          <li><strong>Défilement horizontal complet :</strong> une barre de défilement horizontale dédiée en bas de la grille, la combinaison <kbd>Maj</kbd> + Molette, le défilement horizontal du pavé tactile et la molette sur l'en-tête permettent d'atteindre librement jusqu'à la toute dernière colonne même lorsque les panneaux latéraux sont ouverts.</li>
+          <li><strong>Zoom &amp; verrouillage :</strong> <kbd>Ctrl</kbd> + Molette ajuste l'échelle globale, <kbd>Alt</kbd> + Molette ajuste la hauteur des lignes, et chaque piste peut être verrouillée individuellement (<code>🔒</code>).</li>
+        </ul>
+      </section>
+
+      <!-- 5. INSPECTEUR & MÉDIA BIN -->
+      <section id="inspecteur" class="manual-section">
+        <h2>5. Inspecteur Contextuel &amp; Média Bin</h2>
+        <ul>
+          <li><strong>Média Bin :</strong> centralise tous vos médias audio, vidéo, images et fonds générés. Filtrez par type, détectez instantanément les fichiers <code>[OFFLINE]</code> et reliez-les en lot via <em>Re-link depuis un dossier</em>.</li>
+          <li><strong>Générateur de fonds HD :</strong> créez directement des fonds unis ou dégradés (2–3 stops, linéaire, radial, cône, vignettage, grain) enregistrés en PNG dans <code>Fonds/</code>.</li>
+          <li><strong>Inspecteur Contextuel (4 onglets) :</strong>
+            <ol>
+              <li><strong>Général :</strong> identité, fichier, pré/post-wait, action suivante, réglages Fade et <strong>Note de régie</strong>.</li>
+              <li><strong>Audio :</strong> volume dB, trim, forme d'onde interactive, Crop In/Out, fade-in/out et sortie audio.</li>
+              <li><strong>Vidéo :</strong> Layer cible, Surface, Blend Mode, opacité, réglages locaux du média (position, échelle, rotation, luminosité/contraste/saturation).</li>
+              <li><strong>OSC / DMX / MIDI :</strong> liste dynamique d'envois réseau déclenchés avec la Cue.</li>
+            </ol>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 6. CARTOUCHIER & LIVE LAYERS -->
+      <section id="cart-layers" class="manual-section">
+        <h2>6. Cartouchier (« Cart ») &amp; Live Layers</h2>
+        <h3>6.1 Cartouchier parallèle</h3>
+        <ul>
+          <li>Accessible dans l'onglet <strong>En cours | Cart</strong> (et détachable en fenêtre flottante ou sur Écran 2), il lance des médias, Cues, Macros, commandes OSC/Art-Net ou le Blackout en parallèle de la conduite.</li>
+          <li><strong>Glisser-déposer libre :</strong> glissez un média sur une case vide <code>+</code> pour créer un pad, ou faites <strong>glisser un pad existant vers une autre case</strong> (vide pour déplacer, occupée pour permuter deux pads) : la disposition est sauvegardée dans le fichier <code>.qst</code>.</li>
+          <li>Chaque pad accepte un raccourci clavier dédié et une note MIDI.</li>
+        </ul>
+
+        <h3>6.2 Pile Live Layers</h3>
+        <ul>
+          <li>Affiche tous les calques vidéo dans l'ordre exact de compositing (Haut = 1er plan, Bas = fond) avec œil de visibilité, cadenas, Surface cible, mode de fusion (<em>Normal, Add, Multiply, Screen</em>), fader d'opacité en direct et vumètre d'activité.</li>
+        </ul>
+      </section>
+
+      <!-- 7. MAPPING, MIRES, SOFT-EDGE & MASQUES -->
+      <section id="mapping-masques" class="manual-section">
+        <h2>7. Mapping 4 coins, Mires, Soft-Edge &amp; Masques hors surface</h2>
+
+        <h3>7.1 Mapping 4 coins (Homographie 3×3) &amp; Mires complètes</h3>
+        <ul>
+          <li>Déformez chaque Surface par 4 coins indépendants (Keystone / Corner Pin sans cassure diagonale), étirez un côté ou activez le mode <strong>Trapèze</strong>, appliquez une rotation ou un zoom proportionnel à la molette, et alignez avec le <strong>Snap magnétique</strong> (<kbd>Ctrl</kbd> le suspend temporairement).</li>
+          <li>Activez la <strong>Mire de réglage complète QStack</strong> (grille géométrique, cercle central avec logo QStack, barres de colorimétrie SMPTE/EBU et échelle de luminosité/niveaux de gris) depuis la barre Sortie Vidéo ou l'éditeur de Mapping.</li>
+        </ul>
+
+        <h3>7.2 Soft-Edge par Surface (fusion multi-projecteurs)</h3>
+        <ul>
+          <li>Réglez indépendamment la largeur d'adoucissement des <strong>4 bords (Gauche, Droite, Haut, Bas)</strong> de 0 % à 50 % ainsi que la <strong>courbe Gamma</strong> (0.5 à 4.0) directement sur GPU.</li>
+          <li>Le Soft-Edge s'applique sur tous les médias, les masques et la mire de réglage pour un recouvrement homogène entre projecteurs.</li>
+        </ul>
+
+        <h3>7.3 Masques vectoriels, Courbes Bézier &amp; Édition hors surface</h3>
+        <ul>
+          <li>Formes supportées : <strong>Triangle</strong>, <strong>Rectangle</strong>, <strong>Polygone libre (N points)</strong>, <strong>Cercle / Ellipse</strong> et <strong>Tracé libre</strong> point par point.</li>
+          <li><strong>Arrondi Bézier :</strong> adoucit les angles par courbes de Bézier quadratiques ; <strong>Shade / Feather</strong> adoucit les bords par champ de distance signée (SDF).</li>
+          <li><strong>3 modes GPU :</strong> <em>Soustractif (Découpe noire)</em>, <em>Additif (Cache coloré)</em> et <em>Effet Localisé FX</em> (Flou, Luminosité, Contraste, Saturation, Teinte) en surcouche globale ou ciblé sur des Layers précis.</li>
+          <li><strong>Placement libre hors surface :</strong> les sommets, points de tracé libre, cercles et poignées peuvent être placés et déplacés <strong>en dehors de la surface de projection</strong> (plage étendue <code>[-0.75, +1.75]</code>). Un contour pointillé discret indique en permanence les limites exactes <code>[0..1]</code> de la surface de projection. Cette liberté permet notamment d'amener un masque adouci jusqu'au bord de l'écran sans dégradé indésirable sur les côtés extérieurs ; toutes les coordonnées étendues sont conservées dans les fichiers <code>.qst</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 8. MODE SHOW & SHOW LOCK -->
+      <section id="show-lock" class="manual-section">
+        <h2>8. Mode Show &amp; Show Lock (<kbd>Ctrl+L</kbd>)</h2>
+        <div class="callout callout-tip">
+          <strong>Sécurité spectacle :</strong> activez <strong>Show Lock</strong> (<kbd>Ctrl+L</kbd> ou bouton <code>🔒 Lock</code> dans la barre de transport) avant l'entrée public.
+        </div>
+        <ul>
+          <li><strong>Actions bloquées sous Show Lock :</strong> glisser-déposer et suppression (<kbd>Suppr</kbd>) dans la Cue List, le Dashboard et le Cartouchier, édition des champs de l'Inspecteur (passés en lecture seule), ajout/modification de Cues et commandes d'édition <code>/qstack/cmd</code>.</li>
+          <li><strong>Actions 100 % opérationnelles :</strong> <strong>GO / Espace</strong>, <strong>GO BACK</strong>, <strong>Pause</strong>, <strong>Stop / PANIC</strong>, <strong>Noir Vidéo</strong>, les faders des <strong>Live Layers</strong>, le déclenchement des pads du <strong>Cartouchier</strong>, la réception <strong>OSC / Companion / MIDI</strong> et le déverrouillage via le bouton <code>Lock</code> (<kbd>Ctrl+L</kbd>).</li>
+        </ul>
+      </section>
+
+      <!-- 9. OSC, ART-NET, MIDI & RETOUR D'ÉTAT -->
+      <section id="osc-midi" class="manual-section">
+        <h2>9. OSC, Art-Net DMX, MIDI &amp; Retour d'état événementiel</h2>
+        <p>QStack fonctionne <strong>100 % hors ligne sur réseau local</strong>. Un profil <strong>Bitfocus Companion v3+</strong> prêt à importer (3 pages : Transport, Cart, Commandes/Macros) est disponible dans <code>Extras/Companion/QStack_Companion_Profile.companionconfig</code> et directement depuis le manuel intégré (<kbd>F1</kbd>).</p>
+
+        <h3>9.1 Principales commandes OSC entrantes (UDP 53000)</h3>
+        <table>
+          <tr><th>Adresse OSC</th><th>Paramètre</th><th>Effet dans QStack</th></tr>
+          <tr><td><code>/go</code>, <code>/pause</code>, <code>/stop</code>, <code>/panic</code>, <code>/goback</code></td><td>—</td><td>Commandes de transport principales</td></tr>
+          <tr><td><code>/previous</code>, <code>/next</code></td><td>—</td><td>Déplace la sélection sans déclencher</td></tr>
+          <tr><td><code>/blackout</code></td><td>aucun ou <code>0</code>/<code>1</code></td><td>Bascule ou force le Noir Vidéo</td></tr>
+          <tr><td><code>/cue/{num}/start</code></td><td>—</td><td>Déclenche directement la Cue numéro <code>{num}</code></td></tr>
+          <tr><td><code>/column/{index}/trig</code></td><td>—</td><td>Déclenche la colonne <code>{index}</code> du Dashboard</td></tr>
+          <tr><td><code>/cart/{num}/trig</code>, <code>/cart/stop</code></td><td>—</td><td>Déclenche un pad Cart ou arrête tous les pads</td></tr>
+          <tr><td><code>/layer/{name}/opacity</code></td><td><code>float</code> (0–1 ou 0–100)</td><td>Pilote l'opacité maître d'un Layer</td></tr>
+          <tr><td><code>/qstack/cmd</code>, <code>/qstack/macro/{num}</code></td><td><code>string</code> / —</td><td>Exécute une ligne de commande ou une Macro</td></tr>
+        </table>
+
+        <h3>9.2 Retour d'état événementiel OSC &amp; MIDI (Companion / nanoKONTROL)</h3>
+        <p>Activez le retour d'état dans <strong>Paramètres → Réseau &amp; Feedback</strong> (IP + port UDP cible pour OSC, port de sortie et canal pour MIDI). Les messages ne sont émis qu'à chaque changement réel (zéro polling lourd) :</p>
+        <ul>
+          <li><code>/qstack/cue/active</code> — numéro et nom de la Cue active</li>
+          <li><code>/qstack/cue/next</code> — numéro et nom de la prochaine Cue en Standby</li>
+          <li><code>/qstack/state/playing</code>, <code>/qstack/state/paused</code>, <code>/qstack/state/blackout</code>, <code>/qstack/state/locked</code> — états booléens (<code>0</code> / <code>1</code>)</li>
+          <li><code>/qstack/time/remaining</code> — temps restant (arrondi à la seconde)</li>
+          <li><code>/qstack/layer/{index}/opacity</code> — opacité temps réel des Live Layers</li>
+          <li><strong>Retour MIDI :</strong> mise à jour des LEDs (Note On/Off) pour l'état lecture, pause, blackout et Show Lock, et CC retour pour les faders.</li>
+        </ul>
+      </section>
+
+      <!-- 10. COMMANDES, MACROS & RACCOURCIS -->
+      <section id="raccourcis" class="manual-section">
+        <h2>10. Ligne de commande, Macros &amp; Raccourcis clavier</h2>
+        <p>Ouvrez le clavier virtuel <strong>Keypad (<kbd>Ctrl+K</kbd>)</strong> ou utilisez la barre de commande façon pupitre lumière : <code>goto cue 10</code>, <code>cue 1 thru 5 fade 2</code>, <code>copy cue 3 to 8</code>, <code>label cue 4 "Entrée"</code>, <code>macro 1</code>. Gérez vos Macros multi-étapes (avec mode <strong>Learn</strong>) via <kbd>Ctrl+M</kbd>.</p>
+
+        <table>
+          <tr><th>Raccourci</th><th>Action</th></tr>
+          <tr><td><kbd>Espace</kbd></td><td><strong>GO</strong> — Lancer la Cue / Colonne sélectionnée et avancer Standby</td></tr>
+          <tr><td><kbd>Retour arrière</kbd></td><td><strong>GO BACK</strong> — Revenir et lancer la Cue précédente</td></tr>
+          <tr><td><kbd>P</kbd></td><td><strong>PAUSE / REPRENDRE</strong> les lectures actives</td></tr>
+          <tr><td><kbd>Échap</kbd> (1× / 2×)</td><td>En mono-écran plein écran : quitte le plein écran. Sinon <strong>PANIC</strong> (1× Fade-Out 2 s, 2× Hard Cut)</td></tr>
+          <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Sélectionner la Cue précédente / suivante sans déclencher</td></tr>
+          <tr><td><kbd>Entrée</kbd></td><td>Déclencher la Cue sélectionnée</td></tr>
+          <tr><td><kbd>Ctrl+L</kbd></td><td>Activer / Désactiver <strong>Show Lock</strong></td></tr>
+          <tr><td><kbd>Ctrl+1</kbd> / <kbd>Ctrl+2</kbd></td><td>Basculer entre <strong>Cue List</strong> et <strong>Dashboard</strong></td></tr>
+          <tr><td><kbd>Ctrl+G</kbd></td><td><strong>Go To Cue</strong> rapide par numéro</td></tr>
+          <tr><td><kbd>Ctrl+K</kbd> / <kbd>Ctrl+M</kbd></td><td>Ouvrir le <strong>Keypad</strong> / l'<strong>Éditeur de Macros</strong></td></tr>
+          <tr><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> / <kbd>Ctrl+H</kbd></td><td>Annuler / Rétablir / Historique des actions</td></tr>
+          <tr><td><kbd>Ctrl+S</kbd> / <kbd>Ctrl+O</kbd> / <kbd>Ctrl+N</kbd></td><td>Enregistrer / Ouvrir / Nouveau projet <code>.qst</code></td></tr>
+          <tr><td><kbd>F2</kbd> / <kbd>Suppr</kbd> / <kbd>Ctrl+D</kbd></td><td>Renommer en ligne / Supprimer / Dupliquer (Mapping &amp; Masques)</td></tr>
+          <tr><td><kbd>F1</kbd></td><td>Ouvrir le manuel intégré dans QStack</td></tr>
+          <tr><td><kbd>F9</kbd> – <kbd>F12</kbd></td><td>Afficher / Masquer Sortie Vidéo, Live Layers, Inspecteur, Console Log</td></tr>
+        </table>
+      </section>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Manuel Utilisateur QStack — Documentation statique GitHub Pages.</span>
+      <span>
+        <a href="index.html">← Retour à l'accueil</a> ·
+        <a data-gh-latest href="https://github.com/VOTRE_COMPTE/QStack/releases/latest" target="_blank" rel="noopener">Télécharger la dernière release</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

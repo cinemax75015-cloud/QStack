@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QStack — Régie Spectacle Hybride (QLab + Millumin)</title>
+  <meta name="description" content="QStack combine conduite séquentielle Cue List, Dashboard multi-couches, compositeur vidéo OpenGL 4 coins, Soft-Edge, masques hors surface, Cartouchier, OSC, Art-Net DMX et MIDI." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+          <polygon points="32,42 58,30 32,18 6,30" fill="#6d7278" />
+          <polygon points="32,36 58,24 32,12 6,24" fill="#9ea3a9" />
+          <polygon points="32,29 58,17 32,5 6,17" fill="#dce0e4" />
+          <ellipse cx="32" cy="17" rx="12" ry="7.5" fill="#ffffff" />
+          <polygon points="26,14 38,14 32,22" fill="#00b377" />
+          <line x1="42" y1="45" x2="54" y2="54" stroke="#73787e" stroke-width="6" stroke-linecap="round" />
+        </svg>
+        <span>QStack</span>
+        <span class="brand-badge" data-release-tag>v1.2</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Accueil</a>
+        <a href="#features">Points forts</a>
+        <a href="#download">Téléchargements</a>
+        <a href="manual.html">Manuel utilisateur</a>
+        <a data-gh-repo href="https://github.com/VOTRE_COMPTE/QStack" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">🎬 Régie Spectacle Live • Open Source • Multi-plateforme</div>
+          <h1>La conduite <span>Cue List</span> et la matrice <span>Dashboard</span> dans un seul outil.</h1>
+          <p class="hero-lead">
+            QStack réunit la précision séquentielle façon QLab et la souplesse multi-couches façon Millumin :
+            moteur vidéo <strong>OpenGL GPU</strong>, mapping 4 coins, <strong>Soft-Edge</strong>, masques vectoriels &amp; Bézier hors surface,
+            Cartouchier parallèle, <strong>Show Lock</strong> et pilotage <strong>OSC / Companion, Art-Net DMX et MIDI</strong> — 100 % hors ligne en salle.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">⬇ Télécharger QStack</a>
+            <a class="btn btn-sky" href="manual.html">📖 Lire le Manuel</a>
+            <a class="btn" data-gh-repo href="https://github.com/VOTRE_COMPTE/QStack" target="_blank" rel="noopener">Dépôt GitHub ↗</a>
+          </div>
+          <div class="hero-meta">
+            <span>✓ Windows, macOS &amp; Linux</span>
+            <span>✓ 100 % hors ligne en régie</span>
+            <span>✓ Projets portables <code>.qst</code></span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Aperçu des fonctions régie">
+          <div class="hero-card-title">Conçu pour l'exploitation live</div>
+          <div class="transport-strip">
+            <span class="pill pill-go">GO</span>
+            <span class="pill pill-pause">PAUSE</span>
+            <span class="pill pill-panic">PANIC</span>
+            <span class="pill pill-lock">🔒 LOCK</span>
+          </div>
+          <ul class="spec-list">
+            <li><span>Vues synchronisées</span><span>Cue List + Dashboard</span></li>
+            <li><span>Compositeur vidéo</span><span>OpenGL 3.3+ GPU (Multi-sorties)</span></li>
+            <li><span>Calibration &amp; Mapping</span><span>4 coins 3×3 • Mires HD • Soft-Edge</span></li>
+            <li><span>Masques vectoriels</span><span>Polygones, Bézier, FX &amp; hors surface</span></li>
+            <li><span>Contrôle &amp; Retour</span><span>OSC (Companion) • Art-Net • MIDI</span></li>
+            <li><span>Sécurité mono-écran</span><span>Fenêtré auto + garde-fou Échap</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pensé pour les régisseurs son, vidéo et lumière</h2>
+          <p>Chaque détail privilégie la lisibilité dans le noir, la fiabilité en direct et la rapidité d'encodage en répétition.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-icon">📋</div>
+            <h3>Cue List &amp; Dashboard synchronisés</h3>
+            <p>Passez librement de la conduite linéaire (<code>Ctrl+1</code>) à la grille multi-couches colonnes × pistes (<code>Ctrl+2</code>). Les colonnes de la Cue List sont sauvegardées par projet <code>.qst</code>.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📐</div>
+            <h3>Mapping 4 coins, Mires &amp; Soft-Edge</h3>
+            <p>Homographie projective 3×3 sur GPU, multi-sorties vidéo indépendantes, mires complètes QStack (logo, colorimétrie SMPTE, dégradé de gris) et adoucissement Soft-Edge 4 bords avec courbe gamma.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🎭</div>
+            <h3>Masques vectoriels &amp; hors surface</h3>
+            <p>Polygones N-points, tracé libre, courbes de Bézier, modes Soustractif / Additif / FX localisé. Placez et déplacez librement vos sommets même au-delà des bords de la surface de projection.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🎛</div>
+            <h3>Cartouchier, Live Layers &amp; Tiroirs</h3>
+            <p>Déclenchez des pads parallèles (réordonnables par glisser-déposer), mixez vos calques en temps réel et repliez les panneaux latéraux en 1 clic pour libérer tout l'écran central.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🔒</div>
+            <h3>Show Lock &amp; sécurité mono-écran</h3>
+            <p><code>Ctrl+L</code> bloque toute modification accidentelle tout en gardant GO, Pause, Stop, Live Layers et Cart 100 % actifs. En mono-écran, la sortie vidéo s'ouvre en fenêtré sans jamais masquer la régie.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📡</div>
+            <h3>OSC / Companion, Art-Net &amp; MIDI</h3>
+            <p>Profil Bitfocus Companion 3 pages inclus, trames Art-Net DMX, MIDI Learn et retour d'état événementiel (OSC &amp; MIDI) sans polling inutile pour vos Stream Deck et contrôleurs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Télécharger QStack (<span data-release-tag>Dernière Release</span>)</h2>
+          <p>Archives autonomes générées automatiquement sur GitHub Actions pour Windows, macOS et Linux.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card dl-card">
+            <div>
+              <div class="card-icon">🪟</div>
+              <h3>Windows (x64)</h3>
+              <p>Installateur avec assistant en français (raccourcis Bureau / Menu Démarrer, association <code>.qst</code>) ou archive portable ZIP (Windows 10 / 11 64 bits).</p>
+            </div>
+            <div class="dl-footer">
+              <a class="btn btn-primary" data-gh-latest data-dl-windows-setup href="https://github.com/VOTRE_COMPTE/QStack/releases/latest">⬇ Installateur Windows (.exe)</a>
+              <span class="dl-meta">Ou <a data-gh-latest data-dl-windows href="https://github.com/VOTRE_COMPTE/QStack/releases/latest">archive portable (.zip)</a> sans installation</span>
+            </div>
+          </article>
+
+          <article class="card dl-card">
+            <div>
+              <div class="card-icon">🍎</div>
+              <h3>macOS</h3>
+              <p>Application macOS packagée (<code>QStack.app</code>) avec gestion des projets <code>.qst</code> et configuration dans <code>Application Support/QStack</code>.</p>
+            </div>
+            <div class="dl-footer">
+              <a class="btn btn-sky" data-gh-latest data-dl-macos href="https://github.com/VOTRE_COMPTE/QStack/releases/latest">⬇ Télécharger pour macOS (.zip)</a>
+              <span class="dl-meta">Décompressez puis glissez <code>QStack.app</code> dans Applications</span>
+            </div>
+          </article>
+
+          <article class="card dl-card">
+            <div>
+              <div class="card-icon">🐧</div>
+              <h3>Linux (x64)</h3>
+              <p>Archive autonome incluant le binaire <code>QStack</code> et son lanceur <code>QStack.desktop</code> pour environnements X11 / Wayland.</p>
+            </div>
+            <div class="dl-footer">
+              <a class="btn btn-sky" data-gh-latest data-dl-linux href="https://github.com/VOTRE_COMPTE/QStack/releases/latest">⬇ Télécharger pour Linux (.tar.gz)</a>
+              <span class="dl-meta">Extrayez puis exécutez <code>./QStack/QStack</code></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="release-banner">
+          <div>
+            <strong>Vérification &amp; sources :</strong> toutes les archives publiées sont accompagnées de leurs empreintes
+            <a data-gh-latest data-dl-checksums href="https://github.com/VOTRE_COMPTE/QStack/releases/latest"><code>SHA256SUMS.txt</code></a>.
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-sm" data-gh-releases href="https://github.com/VOTRE_COMPTE/QStack/releases" target="_blank" rel="noopener">Toutes les versions</a>
+            <a class="btn btn-sm" data-gh-repo href="https://github.com/VOTRE_COMPTE/QStack" target="_blank" rel="noopener">Code source GitHub ↗</a>
+          </div>
+        </div>
+
+        <div style="margin-top:26px;">
+          <h3 style="margin:0 0 8px; color:var(--sky); font-size:16px;">Lancer depuis les sources Python (Python 3.10 – 3.12)</h3>
+          <pre><code>git clone https://github.com/VOTRE_COMPTE/QStack.git
+cd QStack
+python -m venv .venv
+# Windows : .\.venv\Scripts\Activate.ps1   |   macOS / Linux : source .venv/bin/activate
+pip install -r requirements.txt
+python main.py</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>QStack — Régie Spectacle Hybride (Cue List + Dashboard OpenGL).</span>
+      <span>
+        <a href="manual.html">Manuel complet</a> ·
+        <a data-gh-releases href="https://github.com/VOTRE_COMPTE/QStack/releases" target="_blank" rel="noopener">Releases</a> ·
+        <a data-gh-repo href="https://github.com/VOTRE_COMPTE/QStack" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

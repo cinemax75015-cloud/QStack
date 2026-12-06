@@ -1,0 +1,1805 @@
+{
+  "version": 6,
+  "type": "full",
+  "instances": {
+    "qstack_osc": {
+      "instance_type": "generic-osc",
+      "label": "QStack",
+      "config": {
+        "host": "127.0.0.1",
+        "port": 53000,
+        "listen": false
+      },
+      "isFirstInit": false,
+      "lastUpgradeIndex": 0,
+      "enabled": true,
+      "sortOrder": 0
+    }
+  },
+  "pages": {
+    "1": {
+      "id": "page_qstack_transport",
+      "name": "QStack Transport",
+      "controls": {
+        "0": {
+          "0": {
+            "type": "button",
+            "style": {
+              "text": "GO",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16777215,
+              "bgcolor": 2249789,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r0_c0_go",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/go"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "1": {
+            "type": "button",
+            "style": {
+              "text": "PAUSE",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16777215,
+              "bgcolor": 9584654,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r0_c1_pause",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/pause"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "2": {
+            "type": "button",
+            "style": {
+              "text": "STOP",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 15857145,
+              "bgcolor": 3359061,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r0_c2_stop",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/stop"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "3": {
+            "type": "button",
+            "style": {
+              "text": "NOIR\\nVIDEO",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16691890,
+              "bgcolor": 2042167,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r0_c3_blackout",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/blackout"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "4": {
+            "type": "button",
+            "style": {
+              "text": "PANIC",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16777215,
+              "bgcolor": 10033947,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r0_c4_panic",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/panic"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          }
+        },
+        "1": {
+          "0": {
+            "type": "button",
+            "style": {
+              "text": "CUE\\nPREC.",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14870768,
+              "bgcolor": 2832974,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r1_c0_prev",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/previous"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "1": {
+            "type": "button",
+            "style": {
+              "text": "CUE\\nSUIV.",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14870768,
+              "bgcolor": 2832974,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r1_c1_next",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/next"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "2": {
+            "type": "button",
+            "style": {
+              "text": "GO\\nBACK",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 15464703,
+              "bgcolor": 2769765,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r1_c2_goback",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/goback"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "3": {
+            "type": "button",
+            "style": {
+              "text": "STOP\\nCART",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16701354,
+              "bgcolor": 8138002,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r1_c3_cart_stop",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/stop"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "4": {
+            "type": "button",
+            "style": {
+              "text": "PAGE\\nCART ->",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14412542,
+              "bgcolor": 1981066,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r1_c4_to_cart",
+                      "instance": "internal",
+                      "action": "set_page",
+                      "options": {
+                        "controller": "self",
+                        "page": 2
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          }
+        },
+        "2": {
+          "0": {
+            "type": "button",
+            "style": {
+              "text": "CART #1",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 11006928,
+              "bgcolor": 2046515,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r2_c0_cart1",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/1/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "1": {
+            "type": "button",
+            "style": {
+              "text": "CART #2",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 11006928,
+              "bgcolor": 2046515,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r2_c1_cart2",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/2/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "2": {
+            "type": "button",
+            "style": {
+              "text": "CART #3",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 12248829,
+              "bgcolor": 1981023,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r2_c2_cart3",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/3/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "3": {
+            "type": "button",
+            "style": {
+              "text": "CART #4",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16639626,
+              "bgcolor": 6243106,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r2_c3_cart4",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/4/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "4": {
+            "type": "button",
+            "style": {
+              "text": "CMD /\\nMACROS ->",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14538494,
+              "bgcolor": 3878236,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p1_r2_c4_to_cmd",
+                      "instance": "internal",
+                      "action": "set_page",
+                      "options": {
+                        "controller": "self",
+                        "page": 3
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          }
+        }
+      },
+      "gridSize": {
+        "minColumn": 0,
+        "maxColumn": 7,
+        "minRow": 0,
+        "maxRow": 3
+      }
+    },
+    "2": {
+      "id": "page_qstack_cart",
+      "name": "QStack Cart",
+      "controls": {
+        "0": {
+          "0": {
+            "type": "button",
+            "style": {
+              "text": "PAD 1",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 11006928,
+              "bgcolor": 2046515,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r0_c0_cart1",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/1/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "1": {
+            "type": "button",
+            "style": {
+              "text": "PAD 2",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 11006928,
+              "bgcolor": 2046515,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r0_c1_cart2",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/2/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "2": {
+            "type": "button",
+            "style": {
+              "text": "PAD 3",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 11006928,
+              "bgcolor": 2046515,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r0_c2_cart3",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/3/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "3": {
+            "type": "button",
+            "style": {
+              "text": "PAD 4",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 12248829,
+              "bgcolor": 1981023,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r0_c3_cart4",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/4/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "4": {
+            "type": "button",
+            "style": {
+              "text": "<-\\nTRANSP.",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14412542,
+              "bgcolor": 1981066,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r0_c4_to_transport",
+                      "instance": "internal",
+                      "action": "set_page",
+                      "options": {
+                        "controller": "self",
+                        "page": 1
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          }
+        },
+        "1": {
+          "0": {
+            "type": "button",
+            "style": {
+              "text": "PAD 5",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 12248829,
+              "bgcolor": 1981023,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r1_c0_cart5",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/5/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "1": {
+            "type": "button",
+            "style": {
+              "text": "PAD 6",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 12248829,
+              "bgcolor": 1981023,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r1_c1_cart6",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/6/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "2": {
+            "type": "button",
+            "style": {
+              "text": "PAD 7",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16639626,
+              "bgcolor": 6243106,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r1_c2_cart7",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/7/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "3": {
+            "type": "button",
+            "style": {
+              "text": "PAD 8",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16639626,
+              "bgcolor": 6243106,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r1_c3_cart8",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/8/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "4": {
+            "type": "button",
+            "style": {
+              "text": "STOP\\nCART",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16701354,
+              "bgcolor": 8138002,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r1_c4_cart_stop",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/stop"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          }
+        },
+        "2": {
+          "0": {
+            "type": "button",
+            "style": {
+              "text": "PAD 9",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16639626,
+              "bgcolor": 6243106,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r2_c0_cart9",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/9/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "1": {
+            "type": "button",
+            "style": {
+              "text": "PAD 10",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14538494,
+              "bgcolor": 3878236,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r2_c1_cart10",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/10/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "2": {
+            "type": "button",
+            "style": {
+              "text": "PAD 11",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14538494,
+              "bgcolor": 3878236,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r2_c2_cart11",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/11/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "3": {
+            "type": "button",
+            "style": {
+              "text": "PAD 12",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14538494,
+              "bgcolor": 3878236,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r2_c3_cart12",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/cart/12/trig"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "4": {
+            "type": "button",
+            "style": {
+              "text": "PANIC",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16777215,
+              "bgcolor": 10033947,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p2_r2_c4_panic",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/panic"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          }
+        }
+      },
+      "gridSize": {
+        "minColumn": 0,
+        "maxColumn": 7,
+        "minRow": 0,
+        "maxRow": 3
+      }
+    },
+    "3": {
+      "id": "page_qstack_cmd",
+      "name": "QStack Commandes & Macros",
+      "controls": {
+        "0": {
+          "0": {
+            "type": "button",
+            "style": {
+              "text": "GOTO\\nCUE 1",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14742270,
+              "bgcolor": 1981023,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r0_c0_goto1",
+                      "instance": "qstack_osc",
+                      "action": "send_string",
+                      "options": {
+                        "path": "/qstack/cmd",
+                        "value": "goto cue 1"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "1": {
+            "type": "button",
+            "style": {
+              "text": "CUE 1\\nGO",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 15794164,
+              "bgcolor": 2249789,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r0_c1_goto1go",
+                      "instance": "qstack_osc",
+                      "action": "send_string",
+                      "options": {
+                        "path": "/qstack/cmd",
+                        "value": "goto cue 1 go"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "2": {
+            "type": "button",
+            "style": {
+              "text": "GOTO\\nCUE 5",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14742270,
+              "bgcolor": 1981023,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r0_c2_goto5",
+                      "instance": "qstack_osc",
+                      "action": "send_string",
+                      "options": {
+                        "path": "/qstack/cmd",
+                        "value": "goto cue 5"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "3": {
+            "type": "button",
+            "style": {
+              "text": "GOTO\\nCUE 10",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14742270,
+              "bgcolor": 1981023,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r0_c3_goto10",
+                      "instance": "qstack_osc",
+                      "action": "send_string",
+                      "options": {
+                        "path": "/qstack/cmd",
+                        "value": "goto cue 10"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "4": {
+            "type": "button",
+            "style": {
+              "text": "<-\\nTRANSP.",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14412542,
+              "bgcolor": 1981066,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r0_c4_to_transport",
+                      "instance": "internal",
+                      "action": "set_page",
+                      "options": {
+                        "controller": "self",
+                        "page": 1
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          }
+        },
+        "1": {
+          "0": {
+            "type": "button",
+            "style": {
+              "text": "CUE 10\\nGO",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 15794164,
+              "bgcolor": 2249789,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r1_c0_goto10go",
+                      "instance": "qstack_osc",
+                      "action": "send_string",
+                      "options": {
+                        "path": "/qstack/cmd",
+                        "value": "goto cue 10 go"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "1": {
+            "type": "button",
+            "style": {
+              "text": "CUES 1-5\\nFADE 2s",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16708551,
+              "bgcolor": 6243106,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r1_c1_fade2",
+                      "instance": "qstack_osc",
+                      "action": "send_string",
+                      "options": {
+                        "path": "/qstack/cmd",
+                        "value": "cue 1 thru 5 fade 2"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "3": {
+            "type": "button",
+            "style": {
+              "text": "<-\\nCART",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14412542,
+              "bgcolor": 1981066,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r1_c3_to_cart",
+                      "instance": "internal",
+                      "action": "set_page",
+                      "options": {
+                        "controller": "self",
+                        "page": 2
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "4": {
+            "type": "button",
+            "style": {
+              "text": "GO",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16777215,
+              "bgcolor": 2249789,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r1_c4_go",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/go"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          }
+        },
+        "2": {
+          "0": {
+            "type": "button",
+            "style": {
+              "text": "MACRO\\n#1",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14538494,
+              "bgcolor": 3878236,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r2_c0_macro1",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/qstack/macro/1"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "1": {
+            "type": "button",
+            "style": {
+              "text": "MACRO\\n#2",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14538494,
+              "bgcolor": 3878236,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r2_c1_macro2",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/qstack/macro/2"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "2": {
+            "type": "button",
+            "style": {
+              "text": "MACRO\\n#3",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14538494,
+              "bgcolor": 3878236,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r2_c2_macro3",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/qstack/macro/3"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "3": {
+            "type": "button",
+            "style": {
+              "text": "MACRO\\n#4",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 14538494,
+              "bgcolor": 3878236,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r2_c3_macro4",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/qstack/macro/4"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "4": {
+            "type": "button",
+            "style": {
+              "text": "PANIC",
+              "textExpression": false,
+              "size": "auto",
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 16777215,
+              "bgcolor": 10033947,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "act_p3_r2_c4_panic",
+                      "instance": "qstack_osc",
+                      "action": "send_blank",
+                      "options": {
+                        "path": "/panic"
+                      }
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          }
+        }
+      },
+      "gridSize": {
+        "minColumn": 0,
+        "maxColumn": 7,
+        "minRow": 0,
+        "maxRow": 3
+      }
+    }
+  },
+  "triggers": {},
+  "custom_variables": {},
+  "expression_variables": {}
+}

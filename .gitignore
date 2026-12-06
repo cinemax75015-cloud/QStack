@@ -1,0 +1,92 @@
+# ==============================================================================
+# QStack — .gitignore (Python / PyQt6 / OpenGL / PyInstaller / Régie)
+# ==============================================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Environnements virtuels ---
+.venv/
+.venv_build/
+venv/
+env/
+ENV/
+venv.bak/
+
+# --- Packaging & Build (PyInstaller / Archives) ---
+build/
+dist/
+*.egg-info/
+*.egg
+*.manifest
+*.dmg
+*.pkg
+*.AppImage
+*.deb
+*.rpm
+*.zip
+*.tar.gz
+# Conserver explicitement qstack.spec dans le dépôt !
+!qstack.spec
+
+# --- Données locales d'exécution QStack (non versionnées) ---
+/settings.json
+/qstack.ico
+/qstack.icns
+/QStack.icns
+/Projet_*.json
+*.qst
+Autosaves/
+autosaves/
+media/
+Medias/
+Fonds/
+logs/
+tmp/
+temp/
+*.log
+*.tmp
+*.bak
+
+# --- Caches Qt / OpenGL ---
+*.qmlc
+*.jsc
+shader_cache/
+
+# --- IDE & Éditeurs ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# --- Fichiers système OS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+
+# Données et projets locaux
+Autosaves/
+media/
+settings.json
+*.qst
+Projet_01.json
