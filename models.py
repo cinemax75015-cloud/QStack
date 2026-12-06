@@ -245,6 +245,10 @@ class AppSettings:
     midi_feedback_device: str = ""
     midi_feedback_channel: int = 1
 
+    # 7. Vérification semi-automatique des mises à jour (GitHub Releases)
+    auto_check_updates: bool = True
+    ignored_update_version: str = ""
+
     def get_output_count(self) -> int:
         """Retourne le nombre configuré de sorties vidéo (borné entre 1 et 6)."""
         try:
@@ -323,6 +327,8 @@ class AppSettings:
             cfg.midi_feedback_channel = 1
         cfg.media_bin_collapsed = bool(getattr(cfg, "media_bin_collapsed", False))
         cfg.right_panel_collapsed = bool(getattr(cfg, "right_panel_collapsed", False))
+        cfg.auto_check_updates = bool(getattr(cfg, "auto_check_updates", True))
+        cfg.ignored_update_version = str(getattr(cfg, "ignored_update_version", "") or "").strip()
         raw_cd = getattr(cfg, "collapsed_docks", None)
         cfg.collapsed_docks = [str(k) for k in raw_cd if isinstance(k, str) and k] if isinstance(raw_cd, list) else []
         raw_sw = getattr(cfg, "saved_dock_widths", None)

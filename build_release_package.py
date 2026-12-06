@@ -40,6 +40,7 @@ MANDATORY_FILES: Tuple[str, ...] = (
     "show_tools.py",
     "command_line.py",
     "macro_editor.py",
+    "updater.py",
     "requirements.txt",
     "README.md",
     "qstack_logo.png",

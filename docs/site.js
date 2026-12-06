@@ -8,7 +8,7 @@
   "use strict";
 
   // Personnalisez cette constante uniquement si vous hébergez docs/ hors GitHub Pages.
-  var FALLBACK_GITHUB_REPO = window.QSTACK_GITHUB_REPO || "VOTRE_COMPTE/QStack";
+  var FALLBACK_GITHUB_REPO = window.QSTACK_GITHUB_REPO || "cinemax75015-cloud/QStack";
 
   function detectGitHubRepo() {
     var host = (window.location.hostname || "").toLowerCase();

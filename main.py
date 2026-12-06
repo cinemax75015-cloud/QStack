@@ -66,6 +66,13 @@ from macro_editor import (
     MacroRunner,
     MacroEditorDialog,
 )
+from updater import (
+    UpdateAvailableDialog,
+    UpdateCheckThread,
+    UpdateDownloadDialog,
+    launch_windows_installer,
+    open_release_in_browser,
+)
 
 QSTACK_APP_NAME = "QStack"
 QSTACK_VERSION = "1.2"
@@ -7426,6 +7433,16 @@ class SettingsDialog(QDialog):
         )
         self.chk_autosave_enabled.toggled.connect(self._apply_live)
         form_s.addRow("", self.chk_autosave_enabled)
+
+        self.chk_auto_check_updates = QCheckBox(
+            "Vérifier automatiquement les mises à jour au démarrage (silencieux hors ligne et bloqué en spectacle)"
+        )
+        self.chk_auto_check_updates.setChecked(bool(getattr(self.cfg, "auto_check_updates", True)))
+        self.chk_auto_check_updates.setToolTip(
+            "Interroge GitHub Releases en arrière-plan (timeout 3 s) sans jamais bloquer le démarrage ni interrompre une Cue."
+        )
+        self.chk_auto_check_updates.toggled.connect(self._apply_live)
+        form_s.addRow("", self.chk_auto_check_updates)
         vbox.addWidget(grp_save)
 
         grp_net = QGroupBox("Serveur OSC & Audio par Défaut")
@@ -7645,6 +7662,8 @@ class SettingsDialog(QDialog):
             self.cfg.projects_save_dir = self.ed_projects_save_dir.text().strip()
         if hasattr(self, "chk_autosave_enabled"):
             self.cfg.autosave_enabled = self.chk_autosave_enabled.isChecked()
+        if hasattr(self, "chk_auto_check_updates"):
+            self.cfg.auto_check_updates = self.chk_auto_check_updates.isChecked()
         if hasattr(self, "chk_osc_fb_enabled"):
             self.cfg.osc_feedback_enabled = self.chk_osc_fb_enabled.isChecked()
             self.cfg.osc_feedback_ip = self.ed_osc_fb_ip.text().strip() or "127.0.0.1"
@@ -9980,6 +9999,8 @@ class WinStageMainWindow(QMainWindow):
         self._help_manual_window: Optional[HelpManualDialog] = None
         self._keypad_dialog: Optional[LightingKeypadDialog] = None
         self._macro_editor_dialog: Optional[MacroEditorDialog] = None
+        self._update_check_thread: Optional[UpdateCheckThread] = None
+        self._update_check_manual: bool = False
         self.secondary_workspace_window: Optional[SecondaryWorkspaceWindow] = None
         self.dock_media_bin: Optional[StageDockPanel] = None
         self._media_bin_on_secondary: bool = False
@@ -10357,7 +10378,14 @@ class WinStageMainWindow(QMainWindow):
         act_open_midi_2.triggered.connect(self.open_midi_dialog)
         menu_settings.addAction(act_open_midi_2)
 
-        # Menu Aide (Manuel utilisateur intégré F1, Raccourcis clavier, À propos)
+        menu_settings.addSeparator()
+        self.act_auto_check_updates = QAction("Vérifier automatiquement les mises à jour au démarrage", self)
+        self.act_auto_check_updates.setCheckable(True)
+        self.act_auto_check_updates.setChecked(bool(getattr(self.model.settings, "auto_check_updates", True)))
+        self.act_auto_check_updates.toggled.connect(self._on_auto_check_updates_toggled)
+        menu_settings.addAction(self.act_auto_check_updates)
+
+        # Menu Aide (Manuel utilisateur intégré F1, Raccourcis clavier, Mises à jour, À propos)
         menu_help = menubar.addMenu("❓ Aide")
         act_manual = QAction("📖 Manuel utilisateur QStack...", self)
         act_manual.setShortcut("F1")
@@ -10367,6 +10395,11 @@ class WinStageMainWindow(QMainWindow):
         act_shortcuts = QAction("⌨ Raccourcis clavier", self)
         act_shortcuts.triggered.connect(lambda: self.open_help_manual("ch8"))
         menu_help.addAction(act_shortcuts)
+
+        menu_help.addSeparator()
+        act_check_updates = QAction("🔄 Rechercher des mises à jour...", self)
+        act_check_updates.triggered.connect(lambda: self.check_for_updates(manual=True))
+        menu_help.addAction(act_check_updates)
 
         menu_help.addSeparator()
         act_about = QAction(f"ℹ À propos de {QSTACK_APP_NAME}", self)
@@ -16666,6 +16699,10 @@ class WinStageMainWindow(QMainWindow):
                 self.act_toggle_tech_statusbar.blockSignals(False)
             if show_sb:
                 self._refresh_tech_status_bar()
+        if hasattr(self, "act_auto_check_updates") and self.act_auto_check_updates is not None:
+            self.act_auto_check_updates.blockSignals(True)
+            self.act_auto_check_updates.setChecked(bool(getattr(cfg, "auto_check_updates", True)))
+            self.act_auto_check_updates.blockSignals(False)
         self._sync_module_buttons()
 
         for i in range(self.cb_quick_preset.count()):
@@ -19153,6 +19190,182 @@ class WinStageMainWindow(QMainWindow):
             self._reposition_cue_columns_button()
         return super().eventFilter(obj, event)
 
+    # --------------------------------------------------------------------------
+    # VÉRIFICATION & MISE À JOUR SEMI-AUTOMATIQUE (GITHUB RELEASES — SÉCURITÉ RÉGIE)
+    # --------------------------------------------------------------------------
+    def _on_auto_check_updates_toggled(self, checked: bool):
+        self.model.settings.auto_check_updates = bool(checked)
+        try:
+            self.model.save_settings()
+        except Exception:
+            pass
+
+    def _is_live_show_busy(self) -> bool:
+        """Retourne True si un spectacle est protégé ou en cours (Show Lock actif ou au moins une Cue active/en pause/pre-wait)."""
+        if getattr(self, "_show_lock_active", False):
+            return True
+        if any(getattr(c, "status", "Standby") in ("Active", "Pre-Wait", "Paused") for c in self.model.cues):
+            return True
+        eng = getattr(self, "engine", None)
+        if eng is not None:
+            if getattr(eng, "active_slots", None):
+                return True
+            if getattr(eng, "active_cart_slots", None):
+                return True
+            if getattr(eng, "_cart_players", None):
+                return True
+        return False
+
+    def check_for_updates(self, manual: bool = False):
+        """Interroge GitHub Releases en arrière-plan (timeout 3 s) sans bloquer le démarrage ni un spectacle."""
+        if self._is_closing:
+            return
+        if not manual and not bool(getattr(self.model.settings, "auto_check_updates", True)):
+            return
+        if self._is_live_show_busy():
+            if manual:
+                self.model.log(
+                    "🔒 Vérification des mises à jour reportée : lecture en cours ou mode Show Lock actif."
+                )
+            return
+        if self._update_check_thread is not None and self._update_check_thread.isRunning():
+            return
+
+        self._update_check_manual = bool(manual)
+        if manual:
+            self.model.log("🔄 Recherche de mises à jour QStack sur GitHub Releases...")
+        worker = UpdateCheckThread(
+            current_version=QSTACK_VERSION,
+            manual=bool(manual),
+            parent=self,
+        )
+        worker.sig_update_available.connect(self._on_update_available)
+        worker.sig_up_to_date.connect(self._on_update_up_to_date)
+        worker.sig_check_failed.connect(self._on_update_check_failed)
+        worker.finished.connect(self._on_update_thread_finished)
+        self._update_check_thread = worker
+        worker.start()
+
+    def _on_update_thread_finished(self):
+        worker = self._update_check_thread
+        self._update_check_thread = None
+        if worker is not None:
+            worker.deleteLater()
+
+    def _on_update_available(self, info: Dict[str, Any]):
+        if self._is_closing:
+            return
+        is_manual = bool(info.get("manual", self._update_check_manual))
+        # Garde-fou strict régie : ne jamais afficher de pop-up pendant une lecture ou sous Show Lock
+        if self._is_live_show_busy():
+            return
+        tag = str(info.get("tag_name") or "").strip()
+        ignored = str(getattr(self.model.settings, "ignored_update_version", "") or "").strip()
+        if not is_manual and tag and ignored and tag.lower() == ignored.lower():
+            return
+
+        dlg = UpdateAvailableDialog(info, parent=self)
+        dlg.exec()
+
+        if dlg.user_choice == UpdateAvailableDialog.RESULT_IGNORE:
+            self.model.settings.ignored_update_version = tag
+            try:
+                self.model.save_settings()
+            except Exception:
+                pass
+            self.model.log(f"ℹ Version {tag} ignorée pour les notifications automatiques.")
+            return
+
+        if dlg.user_choice != UpdateAvailableDialog.RESULT_UPDATE:
+            return
+
+        # Re-vérifier qu'aucun spectacle n'a démarré entre-temps
+        if self._is_live_show_busy():
+            self.model.log("🔒 Mise à jour annulée : une lecture est active ou Show Lock est enclenché.")
+            return
+
+        installer_url = str(info.get("installer_url") or "").strip()
+        installer_name = str(info.get("installer_name") or f"QStack-Setup-{tag}.exe").strip()
+        installer_size = int(info.get("installer_size") or 0)
+        html_url = str(info.get("html_url") or "").strip()
+
+        # Sur Windows avec installateur .exe attaché : téléchargement avec barre de progression,
+        # vérification non vide, lancement de l'installateur et fermeture propre de QStack.
+        if sys.platform == "win32" and installer_url:
+            dl_dlg = UpdateDownloadDialog(
+                url=installer_url,
+                filename=installer_name,
+                expected_size=installer_size,
+                current_version=QSTACK_VERSION,
+                parent=self,
+            )
+            if dl_dlg.exec() != QDialog.DialogCode.Accepted:
+                if dl_dlg.error_message and "annulé" not in dl_dlg.error_message.lower():
+                    QMessageBox.warning(
+                        self,
+                        "Téléchargement impossible",
+                        f"{dl_dlg.error_message}\n\nVous pouvez télécharger la mise à jour manuellement depuis GitHub.",
+                    )
+                return
+
+            local_exe = dl_dlg.downloaded_path
+            if not local_exe or not os.path.isfile(local_exe) or os.path.getsize(local_exe) <= 0:
+                QMessageBox.warning(
+                    self,
+                    "Fichier invalide",
+                    "L'installateur téléchargé est vide ou introuvable. Veuillez réessayer.",
+                )
+                return
+
+            # Confirmer la sauvegarde d'un projet modifié AVANT de lancer l'installateur
+            if self.model.is_dirty():
+                self._confirming_close = True
+                try:
+                    can_close = self.confirm_unsaved_changes("installer la mise à jour QStack", from_close=True)
+                finally:
+                    self._confirming_close = False
+                if not can_close:
+                    return
+
+            if not launch_windows_installer(local_exe):
+                QMessageBox.warning(
+                    self,
+                    "Lancement impossible",
+                    "Impossible de démarrer l'installateur téléchargé. La page GitHub de la Release va s'ouvrir.",
+                )
+                open_release_in_browser(html_url)
+                return
+
+            self.model.mark_clean()
+            self.close()
+            app = QApplication.instance()
+            if app is not None:
+                QTimer.singleShot(50, app.quit)
+            return
+
+        # Sur macOS / Linux (ou si aucun .exe n'est attaché) : ouvrir la Release dans le navigateur
+        open_release_in_browser(html_url)
+
+    def _on_update_up_to_date(self, latest_tag: str):
+        if self._is_closing or not self._update_check_manual or self._is_live_show_busy():
+            return
+        QMessageBox.information(
+            self,
+            "QStack est à jour",
+            f"Vous utilisez déjà la dernière version disponible de QStack (v{QSTACK_VERSION}).",
+        )
+
+    def _on_update_check_failed(self, err: str):
+        # En mode automatique (démarrage), échec 100 % silencieux hors ligne / réseau isolé
+        if self._is_closing or not self._update_check_manual or self._is_live_show_busy():
+            return
+        QMessageBox.information(
+            self,
+            "Vérification des mises à jour",
+            "Impossible de contacter GitHub Releases (poste hors ligne ou réseau local isolé).\n\n"
+            f"Détail : {err}",
+        )
+
     def closeEvent(self, event):
         # 1. Garde anti-réentrance stricte
         if self._is_closing:
@@ -19180,6 +19393,13 @@ class WinStageMainWindow(QMainWindow):
             pass
         self._is_closing = True
         self._stop_all_app_timers()
+        if getattr(self, "_update_check_thread", None) is not None:
+            try:
+                self._update_check_thread.cancel()
+                if self._update_check_thread.isRunning():
+                    self._update_check_thread.wait(400)
+            except Exception:
+                pass
 
         try:
             app = QApplication.instance()
@@ -19233,6 +19453,7 @@ def main():
     window.showMaximized()
     QTimer.singleShot(25, window.ensure_comfortable_startup_docks)
     QTimer.singleShot(45, window.restore_workspace_dock_layout)
+    QTimer.singleShot(1500, lambda: window.check_for_updates(manual=False))
     window.raise_()
     window.activateWindow()
     sys.exit(app.exec())
