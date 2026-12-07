@@ -8,7 +8,7 @@ tout en conservant le code complet, qstack_logo.png, requirements.txt, README.md
 Usage :
     python build_release_package.py
     python build_release_package.py --dry-run
-    python build_release_package.py --out-dir C:\\Partage\\Releases --version 1.2
+    python build_release_package.py --out-dir C:\\Partage\\Releases --version 1.2.2
 """
 
 import argparse
@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import List, Optional, Set, Tuple
 
 
-DEFAULT_VERSION = "1.2"
+DEFAULT_VERSION = "1.2.2"
 
 # Fichiers obligatoires devant impérativement figurer dans le package final
 MANDATORY_FILES: Tuple[str, ...] = (

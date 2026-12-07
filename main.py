@@ -75,7 +75,7 @@ from updater import (
 )
 
 QSTACK_APP_NAME = "QStack"
-QSTACK_VERSION = "1.2"
+QSTACK_VERSION = "1.2.2"
 QSTACK_SUBTITLE = f"Version {QSTACK_VERSION} — Régie Hybride QLab / Millumin"
 QSTACK_PROJECT_FILTER = "Projets QStack (*.qst);;Anciens projets JSON (*.json);;Tous les fichiers (*.*)"
 
@@ -19063,7 +19063,7 @@ class WinStageMainWindow(QMainWindow):
     def open_help_manual(self, chapter=None):
         """Ouvre (ou remet au premier plan) la fenêtre non bloquante du Manuel utilisateur QStack (F1)."""
         if self._help_manual_window is None:
-            self._help_manual_window = HelpManualDialog(self)
+            self._help_manual_window = HelpManualDialog(self, version=QSTACK_VERSION)
             self._help_manual_window.setWindowIcon(self.app_icon)
         if chapter is not None:
             self._help_manual_window.open_chapter(chapter)

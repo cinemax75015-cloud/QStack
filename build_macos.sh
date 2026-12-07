@@ -3,14 +3,14 @@
 # QStack — Script de compilation macOS (.app + archive .zip)
 # Usage :
 #   ./build_macos.sh [version]
-#   VERSION=1.2.0 ./build_macos.sh
+#   VERSION=1.2.2 ./build_macos.sh
 # ==============================================================================
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
-VERSION="${1:-${VERSION:-1.2.0}}"
+VERSION="${1:-${VERSION:-1.2.2}}"
 ARCH="$(uname -m)"
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 

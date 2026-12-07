@@ -5,13 +5,13 @@
 
 .EXAMPLE
     .\build_windows.ps1
-    .\build_windows.ps1 -Version "1.2.0"
+    .\build_windows.ps1 -Version "1.2.2"
     .\build_windows.ps1 -OneFile
     .\build_windows.ps1 -SkipInstaller
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = "1.2.0",
+    [string]$Version = "1.2.2",
     [string]$PythonExe = "python",
     [switch]$OneFile,
     [switch]$SkipVenv,

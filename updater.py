@@ -130,7 +130,7 @@ class UpdateCheckThread(QThread):
 
     def __init__(self, current_version: str, manual: bool = False, parent=None):
         super().__init__(parent)
-        self.current_version = str(current_version or "1.2")
+        self.current_version = str(current_version or "1.2.2")
         self.manual = bool(manual)
         self._cancelled = False
 
@@ -200,12 +200,12 @@ class UpdateDownloadThread(QThread):
     sig_finished = pyqtSignal(str)       # chemin local vérifié
     sig_failed = pyqtSignal(str)         # message d'erreur
 
-    def __init__(self, url: str, filename: str, expected_size: int = 0, current_version: str = "1.2", parent=None):
+    def __init__(self, url: str, filename: str, expected_size: int = 0, current_version: str = "1.2.2", parent=None):
         super().__init__(parent)
         self.url = str(url or "").strip()
         self.filename = str(filename or "QStack-Setup.exe").strip()
         self.expected_size = max(0, int(expected_size or 0))
-        self.current_version = str(current_version or "1.2")
+        self.current_version = str(current_version or "1.2.2")
         self._cancelled = False
 
     def cancel(self):
@@ -464,7 +464,7 @@ class UpdateAvailableDialog(QDialog):
 class UpdateDownloadDialog(QDialog):
     """Télécharge l'installateur Windows (.exe) en arrière-plan avec barre de progression et annulation."""
 
-    def __init__(self, url: str, filename: str, expected_size: int = 0, current_version: str = "1.2", parent=None):
+    def __init__(self, url: str, filename: str, expected_size: int = 0, current_version: str = "1.2.2", parent=None):
         super().__init__(parent)
         self.downloaded_path: str = ""
         self.error_message: str = ""

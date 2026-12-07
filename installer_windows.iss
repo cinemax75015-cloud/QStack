@@ -8,11 +8,11 @@
 ;   - Désinstallateur complet
 ;
 ; Compilation manuelle :
-;   iscc /DMyAppVersion=1.2.0 installer_windows.iss
+;   iscc /DMyAppVersion=1.2.2 installer_windows.iss
 ; ==============================================================================
 
 #ifndef MyAppVersion
-  #define MyAppVersion "1.2.0"
+  #define MyAppVersion "1.2.2"
 #endif
 
 #ifndef MyOneFile

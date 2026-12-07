@@ -1,4 +1,4 @@
-# QStack v1.2 — Régie Spectacle Hybride (QLab + Millumin)
+# QStack v1.2.2 — Régie Spectacle Hybride (QLab + Millumin)
 
 **QStack** est une application de régie spectacle pour Windows combinant dans une seule interface la conduite linéaire séquentielle (**Cue List** façon QLab) et la matrice multi-couches (**Dashboard** façon Millumin), avec compositeur vidéo **OpenGL GPU**, mapping 4 coins, masques vectoriels Bézier & FX, Cartouchier parallèle, audio WASAPI et pilotage **OSC / Bitfocus Companion**, **Art-Net DMX** et **MIDI**.
 

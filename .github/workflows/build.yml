@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version à compiler (ex. 1.2.0)"
+        description: "Version à compiler (ex. 1.2.2)"
         required: false
-        default: "1.2.0"
+        default: "1.2.2"
 
 permissions:
   contents: write
@@ -49,7 +49,7 @@ jobs:
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
             RAW_VER="${GITHUB_REF_NAME#v}"
           else
-            RAW_VER="${{ github.event.inputs.version || '1.2.0' }}"
+            RAW_VER="${{ github.event.inputs.version || '1.2.2' }}"
           fi
           echo "version=${RAW_VER}" >> "$GITHUB_OUTPUT"
 
